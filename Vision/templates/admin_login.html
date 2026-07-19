@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login - Vision Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .admin-login-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 450px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .admin-login-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+      background-size: 200% 100%;
+      animation: gradientShift 3s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .admin-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .admin-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .admin-icon i {
+      font-size: 36px;
+      color: white;
+    }
+
+    .admin-header h2 {
+      color: #333;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .admin-header p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .messages {
+      margin-bottom: 20px;
+    }
+
+    .messages ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .messages li {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .messages li i {
+      font-size: 16px;
+    }
+
+    .messages li.error {
+      background: #fee;
+      color: #c33;
+      border-left: 4px solid #c33;
+    }
+
+    .messages li.success {
+      background: #efe;
+      color: #3c3;
+      border-left: 4px solid #3c3;
+    }
+
+    .messages li.warning {
+      background: #fff3cd;
+      color: #856404;
+      border-left: 4px solid #ffc107;
+    }
+
+    .messages li.info {
+      background: #e7f3ff;
+      color: #0066cc;
+      border-left: 4px solid #0066cc;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 15px;
+      color: #999;
+      font-size: 18px;
+      pointer-events: none;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 15px 14px 45px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      background: #fff;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #999;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    .toggle-password:hover {
+      color: #667eea;
+    }
+
+    .remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .remember-me input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #667eea;
+    }
+
+    .remember-me label {
+      color: #666;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .forgot-password {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .forgot-password:hover {
+      color: #764ba2;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-login {
+      flex: 1;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      padding: 15px;
+      background: linear-gradient(135deg, #dc3545, #c82333);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-cancel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: left 0.5s;
+    }
+
+    .btn-cancel:hover::before {
+      left: 100%;
+    }
+
+    .btn-cancel:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+    }
+
+    .btn-cancel:active {
+      transform: translateY(0);
+    }
+
+    .btn-login::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: left 0.5s;
+    }
+
+    .btn-login:hover::before {
+      left: 100%;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 25px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .divider span {
+      padding: 0 15px;
+      color: #999;
+      font-size: 13px;
+    }
+
+    .back-to-site {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back-to-site a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+
+    .back-to-site a:hover {
+      color: #764ba2;
+      gap: 12px;
+    }
+
+    .security-notice {
+      background: #f8f9fa;
+      border-left: 4px solid #667eea;
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-top: 25px;
+      font-size: 13px;
+      color: #666;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .security-notice i {
+      color: #667eea;
+      font-size: 16px;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 480px) {
+      .admin-login-container {
+        padding: 30px 20px;
+      }
+
+      .admin-header h2 {
+        font-size: 24px;
+      }
+
+      .remember-forgot {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+    }
+
+    /* Forgot Password Modal Styles */
+    .admin-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .admin-modal-content {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 450px;
+      overflow: hidden;
+      animation: modalSlideIn 0.3s ease;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .admin-modal-header {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-modal-header h3 {
+      margin: 0;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .admin-modal-close {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-modal-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: rotate(90deg);
+    }
+
+    .admin-modal-body {
+      padding: 30px;
+    }
+
+    .form-step {
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .step-description {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .admin-modal-body .form-group {
+      margin-bottom: 20px;
+    }
+
+    .admin-modal-body .form-group input {
+      width: 100%;
+      padding: 12px 15px 12px 45px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .admin-modal-body .form-group input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .admin-modal-footer {
+      padding: 20px 30px;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-modal {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-modal-secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    .btn-modal-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    .btn-send-otp,
+    .btn-verify-otp,
+    .btn-reset-password {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    .btn-send-otp:hover,
+    .btn-verify-otp:hover,
+    .btn-reset-password:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-send-otp:disabled,
+    .btn-verify-otp:disabled,
+    .btn-reset-password:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-resend-otp {
+      background: #f39c12;
+      color: white;
+      font-size: 12px;
+      padding: 10px 12px;
+    }
+
+    .btn-resend-otp:hover {
+      background: #e67e22;
+    }
+
+    /* Admin Notification Toast */
+    .admin-notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #27ae60;
+      color: white;
+      padding: 16px 20px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 2000;
+      animation: slideInRight 0.3s ease;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .admin-notification.show {
+      opacity: 1;
+    }
+
+    .admin-notification-error {
+      background: #e74c3c;
+    }
+
+    .admin-notification-success {
+      background: #27ae60;
+    }
+
+    .admin-notification i {
+      font-size: 18px;
+    }
+
+    @media (max-width: 480px) {
+      .admin-modal-content {
+        max-width: 100%;
+      }
+
+      .admin-modal-header h3 {
+        font-size: 18px;
+      }
+
+      .admin-modal-body {
+        padding: 20px;
+      }
+
+      .admin-modal-footer {
+        padding: 15px 20px;
+      }
+
+      .btn-modal {
+        font-size: 12px;
+        padding: 10px 12px;
+      }
+
+      .admin-notification {
+        right: 10px;
+        left: 10px;
+        max-width: calc(100% - 20px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-login-container">
+    <div class="admin-header">
+      <div class="admin-icon">
+        <i class="fas fa-shield-halved"></i>
+      </div>
+      <h2>Admin Portal</h2>
+      <p>Secure access for administrators only</p>
+    </div>
+
+    <form method="post" action="{% url 'admin_login' %}">
+      {% csrf_token %}
+      
+      <div class="form-group">
+        <label for="username">Username or Email</label>
+        <div class="input-wrapper">
+          <i class="fas fa-user input-icon"></i>
+          <input 
+            type="text" 
+            id="username" 
+            name="username" 
+            value=""
+            placeholder="Enter your username or email"
+            required 
+            autocomplete="new-password"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper password-wrapper">
+          <i class="fas fa-lock input-icon"></i>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            value=""
+            placeholder="Enter your password"
+            required 
+            autocomplete="new-password"
+          />
+          <i class="fas fa-eye toggle-password" onclick="togglePassword()"></i>
+        </div>
+      </div>
+      <div class="remember-forgot">
+        
+        <a href="#" class="forgot-password" onclick="openForgotPasswordModal(event)">Forgot Password?</a>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="btn-login">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+        <button type="button" class="btn-cancel" onclick="clearLoginForm()">
+         Reset
+        </button>
+      </div>
+    </form>
+
+    <div class="divider">
+      <span>OR</span>
+    </div>
+
+    <div class="back-to-site">
+      <a href="{% url 'index' %}">
+        <i class="fas fa-arrow-left"></i>
+        Back to Main Site
+      </a>
+    </div>
+
+    <div class="security-notice">
+      <i class="fas fa-shield-alt"></i>
+      <div>
+        <strong>Security Notice:</strong> This area is restricted to authorized administrators only. All access attempts are logged.
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgotPasswordModal" class="admin-modal">
+    <div class="admin-modal-content">
+      <div class="admin-modal-header">
+        <h3><i class="fas fa-lock-open"></i> Reset Admin Password</h3>
+        <button class="admin-modal-close" onclick="closeForgotPasswordModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="admin-modal-body">
+        <!-- Step 1: Email Input -->
+        <div id="forgotPasswordForm" class="form-step">
+          <p class="step-description">Enter your admin email address to receive an OTP</p>
+          <div class="form-group">
+            <label for="emailInput">Admin Email Address</label>
+            <div class="input-wrapper">
+              <i class="fas fa-envelope input-icon"></i>
+              <input 
+                type="email" 
+                id="emailInput" 
+                placeholder="Enter your admin email"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: OTP Verification -->
+        <div id="otpVerificationForm" class="form-step" style="display: none;">
+          <p class="step-description">Enter the OTP sent to your email address</p>
+          <div class="form-group">
+            <label for="otpInput">OTP Code</label>
+            <div class="input-wrapper">
+              <i class="fas fa-key input-icon"></i>
+              <input 
+                type="text" 
+                id="otpInput" 
+                placeholder="Enter 6-digit OTP"
+                maxlength="6"
+                required
+              />
+            </div>
+          </div>
+          <p class="otp-timer" style="text-align: center; color: #667eea; font-size: 14px; margin-top: 10px;">OTP expires in 10:00</p>
+        </div>
+
+        <!-- Step 3: New Password -->
+        <div id="resetPasswordForm" class="form-step" style="display: none;">
+          <p class="step-description">Create a new password for your admin account</p>
+          <div class="form-group">
+            <label for="newPasswordInput">New Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock input-icon"></i>
+              <input 
+                type="password" 
+                id="newPasswordInput" 
+                placeholder="Enter new password (min. 8 characters)"
+                required
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="confirmPasswordInput">Confirm Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock input-icon"></i>
+              <input 
+                type="password" 
+                id="confirmPasswordInput" 
+                placeholder="Confirm new password"
+                required
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-modal-footer">
+        <!-- Step 1 Actions -->
+        <div id="step1Actions" class="modal-actions">
+          <button type="button" class="btn-modal btn-modal-secondary" onclick="closeForgotPasswordModal()">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+          <button type="button" class="btn-modal btn-send-otp" onclick="sendAdminOTP()">
+            <i class="fas fa-paper-plane"></i> Send OTP
+          </button>
+        </div>
+
+        <!-- Step 2 Actions -->
+        <div id="step2Actions" class="modal-actions" style="display: none;">
+          <button type="button" class="btn-modal btn-modal-secondary" onclick="closeForgotPasswordModal()">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+          <button type="button" class="btn-modal btn-resend-otp" onclick="sendAdminOTP()" style="display: none; background: #666;">
+            <i class="fas fa-redo"></i> Resend OTP
+          </button>
+          <button type="button" class="btn-modal btn-verify-otp" onclick="verifyAdminOTP()">
+            <i class="fas fa-check"></i> Verify OTP
+          </button>
+        </div>
+
+        <!-- Step 3 Actions -->
+        <div id="step3Actions" class="modal-actions" style="display: none;">
+          <button type="button" class="btn-modal btn-modal-secondary" onclick="closeForgotPasswordModal()">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+          <button type="button" class="btn-modal btn-reset-password" onclick="resetAdminPassword()">
+            <i class="fas fa-key"></i> Reset Password
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function clearLoginForm() {
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+      document.getElementById('remember').checked = false;
+      document.getElementById('username').focus();
+    }
+
+    function togglePassword() {
+      const passwordInput = document.getElementById('password');
+      const toggleIcon = document.querySelector('.toggle-password');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+      }
+    }
+
+    // Add enter key support
+    document.getElementById('password').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.target.form.submit();
+      }
+    });
+
+    // Clear fields and focus on username field on page load
+    window.addEventListener('load', function() {
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+      document.getElementById('username').focus();
+    });
+
+    // ==================== Forgot Password Modal Functions ====================
+
+    function openForgotPasswordModal(e) {
+      e.preventDefault();
+      document.getElementById('forgotPasswordModal').style.display = 'flex';
+      document.getElementById('emailInput').focus();
+    }
+
+    function closeForgotPasswordModal() {
+      document.getElementById('forgotPasswordModal').style.display = 'none';
+      document.getElementById('emailInput').value = '';
+      document.getElementById('forgotPasswordForm').style.display = 'block';
+      document.getElementById('otpVerificationForm').style.display = 'none';
+      document.getElementById('resetPasswordForm').style.display = 'none';
+    }
+
+    async function sendAdminOTP() {
+      const email = document.getElementById('emailInput').value.trim();
+      
+      if (!email) {
+        showAdminNotification('Please enter your email address', 'error');
+        return;
+      }
+
+      const sendBtn = document.querySelector('.btn-send-otp');
+      sendBtn.disabled = true;
+      sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+      try {
+        const response = await fetch('/api/admin-send-otp/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken()
+          },
+          body: JSON.stringify({ email: email })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showAdminNotification('OTP sent to your email!', 'success');
+          document.getElementById('forgotPasswordForm').style.display = 'none';
+          document.getElementById('otpVerificationForm').style.display = 'block';
+          document.getElementById('step1Actions').style.display = 'none';
+          document.getElementById('step2Actions').style.display = 'flex';
+          document.getElementById('otpInput').focus();
+          startOtpTimer();
+        } else {
+          showAdminNotification(data.message || 'Failed to send OTP', 'error');
+        }
+      } catch (error) {
+        showAdminNotification('Error: ' + error.message, 'error');
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send OTP';
+      }
+    }
+
+    async function verifyAdminOTP() {
+      const email = document.getElementById('emailInput').value.trim();
+      const otp = document.getElementById('otpInput').value.trim();
+
+      if (!otp) {
+        showAdminNotification('Please enter the OTP', 'error');
+        return;
+      }
+
+      const verifyBtn = document.querySelector('.btn-verify-otp');
+      verifyBtn.disabled = true;
+      verifyBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+
+      try {
+        const response = await fetch('/api/admin-verify-otp/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken()
+          },
+          body: JSON.stringify({ email: email, otp: otp })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showAdminNotification('OTP verified successfully!', 'success');
+          document.getElementById('otpVerificationForm').style.display = 'none';
+          document.getElementById('resetPasswordForm').style.display = 'block';
+          document.getElementById('step2Actions').style.display = 'none';
+          document.getElementById('step3Actions').style.display = 'flex';
+          document.getElementById('newPasswordInput').focus();
+        } else {
+          showAdminNotification(data.message || 'Invalid OTP', 'error');
+        }
+      } catch (error) {
+        showAdminNotification('Error: ' + error.message, 'error');
+      } finally {
+        verifyBtn.disabled = false;
+        verifyBtn.innerHTML = '<i class="fas fa-check"></i> Verify OTP';
+      }
+    }
+
+    async function resetAdminPassword() {
+      const email = document.getElementById('emailInput').value.trim();
+      const newPassword = document.getElementById('newPasswordInput').value;
+      const confirmPassword = document.getElementById('confirmPasswordInput').value;
+
+      if (!newPassword) {
+        showAdminNotification('Please enter a new password', 'error');
+        return;
+      }
+
+      if (newPassword.length < 8) {
+        showAdminNotification('Password must be at least 8 characters long', 'error');
+        return;
+      }
+
+      if (newPassword !== confirmPassword) {
+        showAdminNotification('Passwords do not match', 'error');
+        return;
+      }
+
+      const resetBtn = document.querySelector('.btn-reset-password');
+      resetBtn.disabled = true;
+      resetBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Resetting...';
+
+      try {
+        const response = await fetch('/api/admin-reset-password/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken()
+          },
+          body: JSON.stringify({ email: email, new_password: newPassword })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showAdminNotification('Password reset successfully! Redirecting...', 'success');
+          setTimeout(() => {
+            closeForgotPasswordModal();
+            location.reload();
+          }, 2000);
+        } else {
+          showAdminNotification(data.message || 'Failed to reset password', 'error');
+        }
+      } catch (error) {
+        showAdminNotification('Error: ' + error.message, 'error');
+      } finally {
+        resetBtn.disabled = false;
+        resetBtn.innerHTML = '<i class="fas fa-key"></i> Reset Password';
+      }
+    }
+
+    function startOtpTimer() {
+      let timeLeft = 600; // 10 minutes
+      const timerElement = document.querySelector('.otp-timer');
+      const resendBtn = document.querySelector('.btn-resend-otp');
+
+      const timer = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerElement.textContent = `OTP expires in ${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          document.getElementById('otpInput').disabled = true;
+          document.querySelector('.btn-verify-otp').disabled = true;
+          resendBtn.style.display = 'block';
+        }
+      }, 1000);
+    }
+
+    function showAdminNotification(message, type) {
+      const notification = document.createElement('div');
+      notification.className = `admin-notification admin-notification-${type}`;
+      notification.innerHTML = `
+        <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+        ${message}
+      `;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.classList.add('show');
+      }, 10);
+
+      setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => notification.remove(), 300);
+      }, 3000);
+    }
+
+    function getCsrfToken() {
+      let cookieValue = null;
+      if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+          const cookie = cookies[i].trim();
+          if (cookie.substring(0, 10) === ('csrftoken=')) {
+            cookieValue = decodeURIComponent(cookie.substring(10));
+            break;
+          }
+        }
+      }
+      return cookieValue;
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('forgotPasswordModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeForgotPasswordModal();
+      }
+    });
+
+    // Allow Enter key to submit forms
+    document.getElementById('emailInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter' && document.getElementById('forgotPasswordForm').style.display !== 'none') {
+        sendAdminOTP();
+      }
+    });
+
+    document.getElementById('otpInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter' && document.getElementById('otpVerificationForm').style.display !== 'none') {
+        verifyAdminOTP();
+      }
+    });
+  </script>
+
+</body>
+</html>

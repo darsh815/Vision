@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verify OTP</title>
+  <style>
+    body{font-family:Poppins,Arial,sans-serif;background:#f9f7f4;padding:24px}
+    .card{max-width:520px;margin:40px auto;background:white;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    label{display:block;margin-bottom:8px;font-weight:600}
+    input{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;box-sizing:border-box}
+    .btn{margin-top:12px;padding:10px 14px;background:#007b83;color:white;border:none;border-radius:8px;cursor:pointer}
+    .hint{color:#666;margin-top:8px;font-size:14px}
+    .email-info{margin-bottom:20px;padding:12px;background:#e7f3f7;border-left:4px solid #007b83;border-radius:4px}
+    .email-info strong{color:#007b83}
+    .otp-input{font-size:18px;letter-spacing:4px;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>✉️ Verify Your OTP</h2>
+    
+    <div class="email-info">
+      <p style=\"margin:0\"><strong>📧 Check your email:</strong> We sent an OTP code to {{ email }}.</p>
+    </div>
+
+    {% if messages %}
+      <ul style="color:#b23;list-style:none;padding:10px;background:#ffe6e6;border-radius:6px;margin-bottom:12px">
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <form method="post" action="{% url 'verify_otp' %}">
+      {% csrf_token %}
+      <label for="otp">Enter the 6-digit OTP</label>
+      <input id="otp" name="otp" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="000000" class="otp-input" required />
+      <button class="btn" type="submit">Verify & Continue</button>
+    </form>
+
+    <div style="margin-top:20px;padding:12px;background:#f0f0f0;border-radius:6px">
+      <p style="margin:0;font-size:13px;color:#555">
+        ⏱️ <strong>Code expires in 10 minutes</strong><br>
+        💡 Check spam folder if you don't see the email<br>
+        🚫 Don't share your OTP with anyone
+      </p>
+    </div>
+
+    <div style="margin-top:15px;text-align:center;padding:10px;background:#fff3cd;border-radius:6px">
+      <p style="margin:0;font-size:14px;color:#856404">
+        ⏳ <strong>Time remaining: <span id="timer">30</span> seconds</strong>
+      </p>
+    </div>
+
+    <div style="margin-top:20px;text-align:center">
+      <p class="hint">Didn't receive the code?</p>
+      <form method="post" action="{% url 'resend_otp' %}" style="display:inline">
+        {% csrf_token %}
+        <input type="hidden" name="email" value="{{ email }}">
+        <button type="submit" class="btn" id="resendBtn" style="background:#666;margin-top:8px" disabled>Resend OTP (<span id="resendTimer">30</span>s)</button>
+      </form>
+    </div>
+
+    <script>
+      let timeLeft = 30;
+      const timerElement = document.getElementById('timer');
+      const resendBtn = document.getElementById('resendBtn');
+      const resendTimerElement = document.getElementById('resendTimer');
+      
+      const countdown = setInterval(function() {
+        timeLeft--;
+        timerElement.textContent = timeLeft;
+        resendTimerElement.textContent = timeLeft;
+        
+        if (timeLeft <= 0) {
+          clearInterval(countdown);
+          resendBtn.disabled = false;
+          resendBtn.style.background = '#007b83';
+          resendBtn.style.cursor = 'pointer';
+          resendBtn.textContent = 'Resend OTP';
+          timerElement.parentElement.innerHTML = '<strong>You can now resend OTP</strong>';
+        }
+      }, 1000);
+    </script>
+  </div>
+</body>
+</html>

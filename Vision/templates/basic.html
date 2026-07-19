@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Vision Hub{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+  <style>
+    /* Base styles for navbar and dropdowns */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { display: flex; flex-direction: column; min-height: 100vh; background-color: #f9f7f4; }
+    main { flex: 1 0 auto; }
+    
+    /* Navbar */
+    .navbar { position: relative; width: 100%; z-index: 2000; background: #000; color: white; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap:12px; box-shadow: 0 3px 10px rgba(0,0,0,0.3); }
+    .navbar-left { display: flex; align-items: center; gap: 16px; padding: 0; margin: 0; flex: 0 0 auto; }
+    .navbar-left img { height: 40px; max-width: 180px; object-fit: contain; }
+    .navbar-left .names { color: white; font-weight: 600; font-size: 22px; }
+    .navbar-center { flex: 1 1 480px; display: flex; justify-content: center; align-items: center; gap: 10px; padding: 0 12px; min-width: 160px; }
+    .navbar-center input { width: 100%; max-width: 640px; padding: 10px 12px; border: none; border-radius: 8px; font-size: 14px; outline: none; box-sizing: border-box; }
+    .btn-outline-success { background-color: white; color: #007b83; border: none; padding: 8px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.2s ease; }
+    .btn-outline-success:hover { background-color: #e0f7f7; color: #004f51; }
+    .navbar-right { display: flex; align-items: center; gap: 16px; flex: 0 0 auto; }
+    .navbar-right a { color: white; text-decoration: none; font-weight: 500; font-size: 16px; white-space: nowrap; }
+    .navbar-right a:hover { color: #e5e7eb; }
+    
+    /* Menu bar and dropdowns */
+    .menu-bar { position: relative; width: 100%; background: linear-gradient(90deg, #f1d7a7, #f1d7a7); color: #0b0b45; padding: 10px 40px; display: flex; z-index: 1500; box-shadow: 0 3px 6px rgba(0,0,0,0.05); }
+    .menu-items { display: flex; gap: 32px; flex-wrap: wrap; align-items: center; }
+    .dropdown { position: relative; }
+    .dropdown > a { text-decoration: none; color: #0b0b45; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .dropdown > a:hover { color: #0a2540; }
+    .dropdown-content { display: none; position: absolute; background-color: white; min-width: 160px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 2001; border-radius: 6px; top: 100%; left: 0; padding: 8px 0; }
+    .dropdown:hover .dropdown-content { display: block; }
+    .dropdown-content a { color: #0b0b45; padding: 10px 16px; text-decoration: none; display: block; font-size: 14px; font-weight: 600; }
+    .dropdown-content a:hover { background-color: #0b0b45; color: white; }
+    .menu-items > a { text-decoration: none; color: #0b0b45; font-size: 16px; font-weight: 700; }
+    .menu-items > a:hover { color: #0a2540; }
+
+    
+    
+   
+    /* Footer styles (global) */
+    .site-footer {
+      background: #1F1F1F;
+      color: #fff;
+      padding: 24px 15px;
+      font-family: Arial, sans-serif;
+    }
+
+    .site-footer .footer-content { display:flex; justify-content:space-between; flex-wrap:wrap; max-width:1200px; margin:0 auto; gap:16px; }
+
+    .footer-section { flex:1; min-width:150px; margin:10px; }
+
+    .footer-section h3 { color: white; margin-bottom:6px; }
+
+    .logo { font-size: 28px; font-weight: bold; margin-bottom: 10px; }
+    .logo-black { color: white; }
+
+    .footer-nav a { display: inline-block; margin: 5px 10px; color: white; text-decoration: none; }
+    .footer-nav a:hover { color: #F1D7A7; text-decoration: underline; }
+
+    .site-footer p { margin: 0; color: #ddd; }
+
+    @media (max-width: 992px) { .site-footer .footer-content { flex-direction: column; align-items: flex-start; } }
+
+    {% block css %}{% endblock %}
+  </style>
+</head>
+<body>
+  <!-- Hidden CSRF token to ensure cookie is set -->
+  <div style="display:none;">{% csrf_token %}</div>
+  
+  <main>
+    <!-- Top Navbar -->
+    <div class="navbar">
+      <div class="navbar-left">
+                <img src="{% static 'home/main logo.png' %}" alt="Vision Hub Logo" style="height: 40px; width: 150px;" />  
+
+        <div class="names"><b>Vision Hub</b></div>
+      </div>
+      <div class="navbar-center">
+        <input type="text" placeholder="What are you looking for?" />
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </div>
+      <div class="navbar-right">
+        <a href="#">Track Order</a>
+        {% if user.is_authenticated and is_client_session and not is_admin_session %}
+          <a style="margin-right:10px; font-weight:600; color:white; text-decoration:none" href="{% url 'account' %}"><i class="fa fa-user"></i></a>
+        {% else %}
+          <a href="{% url 'login' %}">Log In</a>
+          <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+        <a href="{% url 'wishlist' %}" style="position: relative;">
+          <i class="fa fa-heart" style="position: relative;"></i>Wishlist
+          <span id="wishlist-count" class="cart-badge" style="position:absolute;top:-8px;right:-18px;min-width:20px;height:20px;padding:0 6px;background:#ff3b3b;color:#fff;border-radius:50%;font-size:13px;font-weight:bold;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,0.18);z-index:10;">{{ wishlist_count|default:0 }}</span>
+        </a>
+          <a href="{% url 'cart' %}" style="position: relative;">
+            <i class="fa fa-shopping-bag" style="position: relative;"></i>Cart
+            <span id="cart-count" class="cart-badge" style="position:absolute;top:-8px;right:-18px;min-width:20px;height:20px;padding:0 6px;background:#ff3b3b;color:#fff;border-radius:50%;font-size:13px;font-weight:bold;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,0.18);z-index:10;">{{ cart_count|default:0 }}</span>
+          </a>
+      </div>
+    </div>
+
+      <script>
+
+      function updateWishlistCount() {
+        fetch('/wishlist/count/', {
+          credentials: 'same-origin',
+          headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+          }
+        })
+        .then(response => response.json())
+        .then(data => {
+          var el = document.getElementById('wishlist-count');
+          if (el && data.wishlist_count !== undefined) {
+            el.textContent = data.wishlist_count;
+          }
+        });
+      }
+
+      function updateCartCount() {
+        fetch('/cart/count/', {
+          credentials: 'same-origin',
+          headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+          }
+        })
+        .then(response => response.json())
+        .then(data => {
+          var el = document.getElementById('cart-count');
+          if (el && data.cart_count !== undefined) {
+            el.textContent = data.cart_count;
+          }
+        });
+      }
+
+      function addToWishlist(productId) {
+        fetch('/cart/add/', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-Requested-With': 'XMLHttpRequest',
+            'X-CSRFToken': getCookie('csrftoken')
+          },
+          body: 'product_id=' + encodeURIComponent(productId)
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            updateWishlistCount();
+          }
+        });
+      }
+
+      function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+          const cookies = document.cookie.split(';');
+          for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+              cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+              break;
+            }
+          }
+        }
+        return cookieValue;
+      }
+      </script>
+
+    <!-- Bottom Menu -->
+    <div class="menu-bar">
+      <div class="menu-items">
+        <div class="dropdown">
+          <a href="{% url 'eyeglasses' %}">EYEGLASSES <i class="fa fa-caret-down"></i></a>
+          <div class="dropdown-content">
+          <a href="{% url 'eyeglassesmen' %}">Men</a>
+          <a href="{% url 'eyeglasseswomen' %}">Women</a>
+          <a href="{% url 'eyeglasseskid' %}">Kids</a>
+          </div>
+        </div>
+        <a href="{% url 'contactlens' %}">CONTACT LENSES</a>
+        <div class="dropdown">
+          <a href="{% url 'sunglasses' %}">SUNGLASSES <i class="fa fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <a href="{% url 'sunglassesmen' %}">Men</a>
+            <a href="{% url 'sunglasseswomen' %}">Women</a>
+          </div>
+        </div>
+        <div class="dropdown">
+           <a href="{% url 'computerglasses' %}">COMPUTER GLASSES</a>
+        </div>
+        <a  href="{% url 'index' %}">HOME</a>
+        <a href="{% url 'about' %}">ABOUT US</a>
+        <a href="{% url 'contact' %}">CONTACT US</a>
+      </div>
+    </div>
+
+    <div class="page-content">
+      {% block body %}{% endblock %}
+    </div>
+  </main>
+   <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-section contact">
+          <h3><b>Contact Us</b></h3>
+          <p><b>Mobile: {% if company %}{{ company.Company_Mobile }}{% endif %}</b></p>
+        <p><b>Email: {% if company %}{{ company.Company_Email }}{% endif %}</b></p>
+      </div>
+
+      <div class="footer-section logo-nav">
+        <div class="logo">
+                  <span class="logo-black" style="margin-left:20px;">{% if company %}{{ company.Company_Name }}{% endif %}</span>
+        </div>
+        <nav class="footer-nav">
+          <a href="{% url 'about' %}"><b>About Us</b></a>
+          <a href="{% url 'contact' %}"><b>Contact Us</b></a>
+        </nav>
+      </div>
+
+      <div class="footer-section address">
+        <h3><b>Address</b></h3>
+      <p><b>{% if company %}{{ company.Company_Address }}, {{ company.Area_Pincode.Area_Name }} - {{ company.Area_Pincode.Area_Pincode }}, {{ company.Area_Pincode.City.City_Name }}{% endif %}</b>
+</p>      
+      </div>
+    </div>
+    </footer>
+
+  <!-- Optional JavaScript -->
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js"></script>
+  
+  <script>
+    // Get CSRF token from cookies for AJAX requests
+    function getCookie(name) {
+      let cookieValue = null;
+      if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+          const cookie = cookies[i].trim();
+          if (cookie.substring(0, name.length + 1) === (name + '=')) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            break;
+          }
+        }
+      }
+      return cookieValue;
+    }
+
+    // Set CSRF token for all AJAX requests
+    const csrftoken = getCookie('csrftoken');
+    
+    // For jQuery AJAX requests
+    if (typeof $ !== 'undefined') {
+      $.ajaxSetup({
+        beforeSend: function(xhr, settings) {
+          if (!(/^(GET|HEAD|OPTIONS|TRACE)$/.test(settings.type)) && !this.crossDomain) {
+            xhr.setRequestHeader("X-CSRFToken", csrftoken);
+          }
+        }
+      });
+    }
+    
+    // For fetch API requests
+    if (typeof fetch !== 'undefined') {
+      const originalFetch = fetch;
+      window.fetch = function() {
+        let [resource, config] = arguments;
+        if (config && config.method && !(/^(GET|HEAD|OPTIONS|TRACE)$/.test(config.method.toUpperCase()))) {
+          config.headers = config.headers || {};
+          config.headers['X-CSRFToken'] = csrftoken;
+        }
+        return originalFetch.apply(this, arguments);
+      };
+    }
+  </script>
+  <script>
+    // Global intercept: handle Add to Cart forms with AJAX and alerts.
+    // If a page already prevented default, skip to avoid double-handling.
+    document.addEventListener('submit', function(e) {
+      if (e.defaultPrevented) return;
+      const form = e.target;
+      try {
+        const addToCartUrl = '{% url "add_to_cart" %}';
+        if (form && form.getAttribute('action') === addToCartUrl) {
+          const silentCart = form.hasAttribute('data-silent-cart');
+          e.preventDefault();
+          const formData = new FormData(form);
+          fetch(addToCartUrl, {
+            method: 'POST',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            body: formData
+          })
+          .then(res => res.json())
+          .then(data => {
+            // No alerts or messages - silently add to cart
+            if (!data.success && data.message) {
+              console.warn('Add to cart failed:', data.message);
+            }
+          })
+          .catch(err => console.error('Error:', err));
+        }
+      } catch (err) {
+        console.error('Submit intercept error:', err);
+      }
+    });
+  </script>
+  
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

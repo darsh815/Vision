@@ -1,0 +1,570 @@
+{% extends "basic.html" %}
+{%block title%}Vision Hub{%endblock%}
+{%block css%}
+
+  
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+:root
+{
+  --navbar-height: 120px;
+  --footer-height: 150px;
+}
+
+html, body 
+{
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  
+}
+
+.carousel-section
+{
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - (var(--navbar-height) + var(--footer-height)));
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+  background-color: white;
+  
+}
+body > * 
+{
+  flex-shrink: 0;
+  background-color: white;
+}
+
+main 
+{
+  flex: 1;
+}
+
+html 
+{
+  scroll-behavior: smooth;
+}
+
+body 
+{
+  background-color: #f9f7f4;
+}
+
+/* Navbar styles */
+.navbar
+{
+  position: relative;
+  z-index: 1000;
+  background: black;
+  color: white;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  padding: 10px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+} 
+
+.navbar-left 
+{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-left img 
+{
+  height: 40px;
+
+}
+
+.navbar-left .names 
+{
+  color: White;
+  font-weight: 600;
+  font-size: 25px;
+}
+
+.navbar-center 
+{
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+}
+
+.navbar-center input
+{
+  width: 100%;
+  max-width: 500px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.navbar-center input:focus
+{
+  border: 1px solid #e0f7f7;
+  box-shadow: 0 0 5px rgba(224, 247, 247, 0.5);
+}
+
+.btn-outline-success
+{
+  background-color: white;
+  color: black;
+  border: none;
+  padding: 10px 35px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-success:hover 
+{
+  background-color: #e0f7f7;
+  color: #004f51;
+  transform: scale(1.05);
+}
+
+.navbar-right
+{
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar-right a 
+{
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 18px;
+  position: relative;
+  z-index: 2000; /* Ensure these links are clickable */
+}
+
+.navbar-right a:hover 
+{
+  color: #F1D7A7;
+}
+
+.navbar-right i 
+{
+  margin-right: 6px;
+}
+
+/* Menu bar styles */
+.menu-bar
+{
+  background: #F1D7A7;
+  color: #0b0b45;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 900; /* keeps it under dropdown */
+}
+
+.menu-items 
+{
+  display: flex;
+  gap: 76px;
+  flex-wrap: wrap;
+}
+
+.dropdown 
+{
+  position: relative;
+  z-index: 10;
+}
+
+.dropdown-content 
+{
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 100;
+  border-radius: 4px;
+  overflow: hidden;
+  pointer-events: auto; /* Ensure it's clickable */
+}
+
+.dropdown-content a 
+{
+  color: #0b0b45;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.dropdown-content a:hover
+{
+  background-color:black;
+  color: #007b83;
+}
+
+.dropdown:hover .dropdown-content
+{
+  display: block;
+}
+
+.menu-items a
+{
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.menu-items a:hover
+{
+  color: white;
+}
+
+.btn-try
+{
+  background-color: white;
+  color: #007b83;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-try:hover
+{
+  background-color: #e0f7f7;
+}
+.about-wrapper {
+  background: #f7f7f7;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.about-card {
+  background: #ffffff;
+  max-width: 900px;
+  padding: 50px;
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+.about-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #0d1b2a;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.about-intro {
+  font-size: 17px;
+  color: #555;
+  text-align: center;
+  line-height: 1.7;
+}
+
+h2 {
+  font-size: 26px;
+  margin-bottom: 15px;
+  color: #0d1b2a;
+}
+
+p {
+  font-size: 16px;
+  color: white;
+  line-height: 1.8;
+}
+
+.divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(to right, #d4af37 0%, #d4af37 48%, transparent 48%, transparent 52%, #d4af37 52%, #d4af37 100%);
+  margin: 30px auto;
+  max-width: 100%;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d4af37;
+  box-shadow: 0 0 0 3px #fff;
+  z-index: 1;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin-top: 30px;
+}
+
+.features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.features span {
+  color: #d4af37;
+  font-size: 20px;
+  margin-top: 5px;
+}
+
+.features strong {
+  font-size: 17px;
+  color: #111;
+}
+
+.features p {
+  margin: 5px 0 0;
+  font-size: 15px;
+  color: #555;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-card {
+    padding: 30px;
+  }
+
+  .about-title {
+    font-size: 28px;
+  }
+}
+
+/* Footer styles */
+.site-footer 
+{
+  background: #1F1F1F;
+  height:auto;
+  color: white;
+  padding: 10px 15px;
+  font-family: Arial, sans-serif; 
+  
+}
+
+.site-footer h
+{
+  color: white;
+}
+
+.footer-content
+{
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  
+}
+
+
+.footer-section
+{
+  flex: 1;
+  min-width: 150px;
+  margin: 10px;
+}
+
+.footer-section.contact h3 
+{
+  color: white;
+
+}
+
+.footer-section.address h3 
+{
+  color: white;
+}
+
+.logo
+{
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  space-between: 5px;
+}
+
+.logo-black
+{
+  color: white;
+}
+
+
+
+.footer-nav a
+{
+  display: inline-block;
+  margin: 5px 10px;
+  color: white;
+  text-decoration: none;
+}
+
+.footer-nav a:hover
+{
+  color: #F1D7A7;
+  text-decoration: underline;
+}
+
+.footer-section.contact p 
+{
+  margin: 0;
+}
+
+/* Responsive tweaks */
+@media (max-width: 992px) 
+{
+  .navbar-center 
+  {
+    order: 3;
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  .navbar 
+  {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-bar 
+  {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 600px)
+{
+  .navbar-left .phone 
+  {
+    display: none;
+  }
+
+  .menu-items 
+  {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-content
+  {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-section 
+  {
+    margin-bottom: 20px;
+  }
+  }
+
+
+{%endblock%}
+
+{%block body%}
+ <section class="about-wrapper">
+  <div class="about-card">
+
+    <h1 class="about-title">About Vision Hub</h1>
+    <p class="about-intro">
+      Welcome to <strong>Vision Hub</strong> — where style meets clarity.
+      We’re not just about spectacles; we help you see the world with confidence and elegance.
+    </p>
+
+    <div class="divider"></div>
+
+    <h2>Our Mission</h2>
+    <p style="color:#555;">
+      To redefine eyewear by blending cutting-edge design, precision craftsmanship,
+      and personalized service. Whether you love bold fashion or subtle elegance,
+      our frames are designed to elevate your style and sharpen your vision.
+    </p>
+
+    <div class="divider"></div>
+
+    <h2>Why Choose Us?</h2>
+
+    <ul class="features">
+      <li>
+        <span>✔</span>
+        <div>
+          <strong>Premium Materials</strong>
+          <p>Lightweight titanium to eco-friendly acetate, built to last.</p>
+        </div>
+      </li>
+
+      <li>
+        <span>✔</span>
+        <div>
+          <strong>Trend-Driven Designs</strong>
+          <p>Inspired by global fashion capitals.</p>
+        </div>
+      </li>
+
+      <li>
+        <span>✔</span>
+        <div>
+          <strong>Precision Lenses</strong>
+          <p>Advanced optical technology for crystal-clear vision.</p>
+        </div>
+      </li>
+
+      <li>
+        <span>✔</span>
+        <div>
+          <strong>Personalized Fit</strong>
+          <p>Because every face is unique.</p>
+        </div>
+      </li>
+
+      <li>
+        <span>✔</span>
+        <div>
+          <strong>Customer-First Service</strong>
+          <p>Fast delivery, easy returns & friendly support.</p>
+        </div>
+      </li>
+    </ul>
+
+  </div>
+</section>
+
+{%endblock%}

@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+  <style>
+ /* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+:root
+{
+  --navbar-height: 120px;
+  --footer-height: 150px;
+}
+
+html, body 
+{
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  
+}
+
+.carousel-section
+{
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - (var(--navbar-height) + var(--footer-height)));
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+  background-color: white;
+  
+}
+body > * 
+{
+  flex-shrink: 0;
+  background-color: white;
+}
+
+main 
+{
+  flex: 1;
+}
+
+html 
+{
+  scroll-behavior: smooth;
+}
+
+body 
+{
+  background-color: #f9f7f4;
+}
+
+/* Navbar styles */
+.navbar
+{
+  position: relative;
+  z-index: 1000;
+  background: black;
+  color: white;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  padding: 10px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+} 
+
+.navbar-left 
+{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-left img 
+{
+  height: 40px;
+
+}
+
+.navbar-left .names 
+{
+  color: White;
+  font-weight: 600;
+  font-size: 25px;
+}
+
+.navbar-center 
+{
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+}
+
+.navbar-center input
+{
+  width: 100%;
+  max-width: 500px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.navbar-center input:focus
+{
+  border: 1px solid #e0f7f7;
+  box-shadow: 0 0 5px rgba(224, 247, 247, 0.5);
+}
+
+.btn-outline-success
+{
+  background-color: white;
+  color: black;
+  border: none;
+  padding: 10px 35px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-success:hover 
+{
+  background-color: #e0f7f7;
+  color: #004f51;
+  transform: scale(1.05);
+}
+
+.navbar-right
+{
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar-right a 
+{
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 18px;
+  position: relative;
+  z-index: 2000; /* Ensure these links are clickable */
+}
+
+.navbar-right a:hover 
+{
+  color: #F1D7A7;
+}
+
+.navbar-right i 
+{
+  margin-right: 6px;
+}
+
+/* Menu bar styles */
+.menu-bar
+{
+  background: #F1D7A7;
+  color: #0b0b45;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 900; /* keeps it under dropdown */
+}
+
+.menu-items 
+{
+  display: flex;
+  gap: 76px;
+  flex-wrap: wrap;
+}
+
+.dropdown 
+{
+  position: relative;
+  z-index: 10;
+}
+
+.dropdown-content 
+{
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 100;
+  border-radius: 4px;
+  overflow: hidden;
+  pointer-events: auto; /* Ensure it's clickable */
+}
+
+.dropdown-content a 
+{
+  color: #0b0b45;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.dropdown-content a:hover
+{
+  background-color:black;
+  color: #007b83;
+}
+
+.dropdown:hover .dropdown-content
+{
+  display: block;
+}
+
+.menu-items a
+{
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.menu-items a:hover
+{
+  color: white;
+}
+
+.btn-try
+{
+  background-color: white;
+  color: #007b83;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-try:hover
+{
+  background-color: #e0f7f7;
+}
+      {% load static %}
+      * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #000;
+}
+
+.hero {
+    width: 100%;
+    height: 100vh;
+    background: url("{% static 'home/bg.png' %}") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: top;
+    position: relative;
+}
+
+.content {
+    text-align: center;
+    color: white;
+    margin-top: 180px;
+}
+
+h1 {
+    font-size: 50px;
+    font-weight: 600;
+    letter-spacing: 2px;
+     word-spacing: 5px;
+    color: black;
+    font-family: "Zapf Chancery";
+
+}
+
+
+.underline {
+    width: 600px;
+    height: 4px;
+    background: black;
+    margin: 15px auto;
+}
+
+.col-md-3
+{
+        display: inline-block;
+        margin-left: -4px;
+        width: 100%;
+        height: auto;
+}
+
+body .carousel-control-prev-icon body .carousel-control-next-icon 
+{
+    background-color: blue;
+}
+
+
+.carousel-control-prev-icon 
+{
+    background: black no-repeat center center;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 8 8'%3e%3cpath d='M5.25 0l-4 4 4 4 1.5-1.5-2.5-2.5 2.5-2.5-1.5-1.5z'/%3e%3c/svg%3e");
+}
+
+.carousel-control-next-icon 
+{
+    background: black no-repeat center center;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 8 8'%3e%3cpath d='M2.75 0l-1.5 1.5 2.5 2.5-2.5 2.5 1.5 1.5 4-4-4-4z'/%3e%3c/svg%3e");
+
+}
+body .carousel-indicators
+{
+bottom:0;
+}
+
+.carousel-indicators .active
+{
+background-color: blue;
+}
+.carousel, .carousel-inner, .carousel-item, .carousel-item .row 
+{
+height: 100%;
+}
+
+.carousel-item .card 
+{
+  height: 90%;
+}
+
+/* Footer styles */
+.site-footer 
+{
+  background: #0b3439;
+  height:auto;
+  color: white;
+  padding: 20px 40px;
+  font-family: Arial, sans-serif; 
+}
+
+.site-footer h
+{
+  color: white;
+}
+/* Left */
+.footer-left {
+  max-width: 35%;
+}
+
+.logo {
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+.logo span {
+  color: #4fd1d9;
+}
+
+.contact p {
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact i {
+  color: #4fd1d9;
+}
+
+.copyright {
+  margin-top: 15px;
+  font-size: 13px;
+  opacity: 0.9;
+  color: #cde6ea;
+}
+
+
+.footer-content
+{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 40px;
+  
+}
+
+.footer-section
+{
+  flex: 1;
+  min-width: 250px;
+  margin: 10px;
+}
+
+.footer-section.contact {
+  flex: 1;
+  min-width: 250px;
+  margin: 10px;
+}
+
+.footer-section.contact h2 {
+  color: white;
+  margin-bottom: 15px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.footer-section.address h3 
+{
+  color: #4fd1d9;
+  font-size: 28px;
+}
+
+.footer-section.address {
+  text-align: center;
+  margin-left: auto;
+  font-size: 18px;
+}
+
+.logo
+{
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+  color: white;
+}
+
+.logo-black
+{
+  color: white;
+}
+
+.logo span {
+  color: #4fd1d9;
+}
+
+
+
+.footer-nav {
+  display: flex;
+  gap: 120px;
+  align-items: flex-start;
+  position: relative;
+  padding-top: 24px;
+}
+.footer-nav > b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+.footer-nav .left-links
+{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 22px;
+}
+.footer-nav .right-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: -22px;
+}
+.fotter-nav b
+{
+  font-size: 18px;
+  margin-bottom: 10px;
+  align-items: left;
+  margin-left: 60px;
+}
+
+.footer-nav a {
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  margin: 0;
+  font-weight: 500;
+}
+
+
+.footer-nav a:hover
+{
+  color: #F1D7A7;
+  text-decoration: underline;
+}
+
+/* Social links layout: icon with text side-by-side */
+.footer-nav .social-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  margin: 2px 0;
+}
+.footer-nav .social-item img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+.footer-nav .social-text {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+}
+.footer-nav a {
+  margin: 2px 0;
+}
+
+.footer-section.contact p 
+{
+  margin: 0;
+}
+
+/* Responsive tweaks */
+@media (max-width: 992px) 
+{
+  .navbar-center 
+  {
+    order: 3;
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  .navbar 
+  {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-bar 
+  {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 600px)
+{
+  .navbar-left .phone 
+  {
+    display: none;
+  }
+
+  .menu-items 
+  {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-content
+  {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-section 
+  {
+    margin-bottom: 20px;
+  }
+  .u{
+    align-items: left;
+  }
+  
+}
+.footer-links-below a {
+  color: white;
+  font-weight: bold;
+  margin-right: 18px;
+  text-decoration: none;
+  font-size: 20px;
+  transition: color 0.2s, text-decoration 0.2s;
+}
+.footer-links-below a:last-child {
+  margin-right: 0;
+}
+.footer-links-below a:hover {
+  color: #F1D7A7;
+  text-decoration: underline;
+}
+</style>
+</head>
+<body >
+  {% load static %}
+  <main>
+    <!-- Top Navbar -->
+    <div class="navbar">
+      <div class="navbar-left">
+          <img src="{% static 'home/main logo.png' %}" alt="Vision Hub Logo" style="height: 40px; width: 150px;" />  
+         {% comment %} <img src="https://icon-library.com/images/glasses-1-512_31402.png" alt="Vision Hub Logo" style="height: 60px; width: 90px;" />  {% endcomment %}
+        <div class="names"> <b>Vision Hub</b>
+        </div>
+      </div>
+
+      <div class="navbar-center">
+        <input type="text" placeholder="What are you looking for?" />
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </div>
+
+      <div class="navbar-right">
+        <a href="#">Track Order</a>
+        {% if user.is_authenticated %}
+          <a style="margin-right:10px; font-weight:600; color:white; text-decoration:none" href="{% url 'account' %}"><i class="fa fa-user" aria-hidden="true" style="margin-right:6px"></i></a>
+        {% else %}
+          <a href="{% url 'login' %}">Log In</a>
+          <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+        <a href="{% url 'wishlist' %}"><i class="fa fa-heart"></i> Wishlist</a>
+        <a href="{% url 'cart' %}"><i class="fa fa-shopping-bag"></i> Cart</a>
+      </div>
+    </div>
+
+    <!-- Bottom Menu -->
+    <div class="menu-bar">
+      <div class="menu-items">
+        <div class="dropdown">
+        <a href="{% url 'eyeglasses' %}">EYEGLASSES <i class="fa fa-caret-down"></i></a>
+        <div class="dropdown-content">
+          <a href="{% url 'eyeglassesmen' %}">Men</a>
+          <a href="{% url 'eyeglasseswomen' %}">Women</a>
+          <a href="{% url 'eyeglasseskid' %}">Kids</a>
+        </div>
+      </div>
+       <a href="{% url 'contactlens' %}">CONTACT LENSES</a>
+      <div class="dropdown">
+        <a href="{% url 'sunglasses' %}">SUNGLASSES <i class="fa fa-caret-down"></i></a>
+        <div class="dropdown-content">
+          <a href="{% url 'sunglassesmen' %}">Men</a>
+          <a href="{% url 'sunglasseswomen' %}">Women</a>
+          
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="{% url 'computerglasses' %}">COMPUTER GLASSES</a>
+      </div>
+      <a href="{% url 'index' %}">HOME</a>
+        <a href="{% url 'about' %}">ABOUT US</a>
+        <a href="{% url 'contact' %}">CONTACT US</a>
+      </div>
+    </div>
+
+   <!--nav bar code ends here-->
+    <div class="hero">
+    <div class="content">
+        <h1>Vision That Matches</h1></br>
+        <h1> Your Vibe</h1>
+      
+    </div>
+</div>
+
+
+
+{% comment %} From here onward carousel code begins {% endcomment %}
+   <section class="carousel-section">
+     <div class="container">
+        <div id="demo" class="carousel slide " data-ride="carousel">
+    <ul class="carousel-indicators">
+      <li data-target="#demo" data-slide-to="0" class="active"></li>
+      <li data-target="#demo" data-slide-to="1" ></li>
+      <li data-target="#demo" data-slide-to="2" ></li>
+       
+    </ul>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row">
+                <div class="col-xs-3 col-sm-3 col-md-3">
+                  <div class="card" style="width: 18rem;">
+                    <img src="{% static 'home/vision-hub.png' %}" class="card-img-top" alt="..." class="card-img-top" alt="...">
+                    <div class="card-body">
+                      <h5 class="card-title">Card title</h5>
+                      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                        card's content.</p>
+                      <a href="#" class="btn btn-primary">Go somewhere</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-xs-3 col-sm-3 col-md-3">
+                  <div class="card" style="width: 18rem;">
+                    <img src="{% static 'home/vision-hub.png' %}" class="card-img-top" alt="..." class="card-img-top" alt="...">
+                    <div class="card-body">
+                      <h5 class="card-title">Card title</h5>
+                      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                        card's content.</p>
+                      <a href="#" class="btn btn-primary">Go somewhere</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-xs-3 col-sm-3 col-md-3">
+                  <div class="card" style="width: 18rem;">
+                    <img src="{% static 'home/vision-hub.png' %}" class="card-img-top" alt="..." class="card-img-top" alt="...">
+                    <div class="card-body">
+                      <h5 class="card-title">Card title</h5>
+                      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                        card's content.</p>
+                      <a href="#" class="btn btn-primary">Go somewhere</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-xs-3 col-sm-3 col-md-3">
+                  <div class="card" style="width: 18rem;">
+                    <img src="{% static 'home/vision-hub.png' %}" class="card-img-top" alt="..."class="card-img-top" alt="...">
+                    <div class="card-body">
+                      <h5 class="card-title">Card title</h5>
+                      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                        card's content.</p>
+                      <a href="#" class="btn btn-primary">Go somewhere</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="carousel-item">
+              <div class="row">
+                <div class="col-xs-3 col-sm-3 col-md-3">
+                  <div class="card" style="width: 18rem;">
+                    <img src="{% static 'home/vision-hub.png' %}" class="card-img-top" alt="..."
+ class="card-img-top" alt="...">
+                    <div class="card-body">
+                      <h5 class="card-title">Card title</h5>
+                      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                        card's content.</p>
+                      <a href="#" class="btn btn-primary">Go somewhere</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-xs-3 col-sm-3 col-md-3">
+                  <div class="card" style="width: 18rem;">
+                    <img src="{% static 'home/vision-hub.png' %}" class="card-img-top" alt="..."
+ class="card-img-top" alt="...">
+                    <div class="card-body">
+                      <h5 class="card-title">Card title</h5>
+                      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                        card's content.</p>
+                      <a href="#" class="btn btn-primary">Go somewhere</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-xs-3 col-sm-3 col-md-3">
+                  <div class="card" style="width: 18rem;">
+                    <img src="{% static 'home/vision-hub.png' %}" class="card-img-top" alt="..."
+ class="card-img-top" alt="...">
+                    <div class="card-body">
+                      <h5 class="card-title">Card title</h5>
+                      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                        card's content.</p>
+                      <a href="#" class="btn btn-primary">Go somewhere</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-xs-3 col-sm-3 col-md-3">
+                  <div class="card" style="width: 18rem;">
+                    <img src="{% static 'home/vision-hub.png' %}" class="card-img-top" alt="..."
+ class="card-img-top" alt="...">
+                    <div class="card-body">
+                      <h5 class="card-title">Card title</h5>
+                      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                        card's content.</p>
+                      <a href="#" class="btn btn-primary">Go somewhere</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="carousel-item">
+
+              <div class="row">
+      <div class="col-xs-3 col-sm-3 col-md-3">
+        <div class="card" style="width: 18rem;">
+          <img src="{% static 'home/vision-hub.png' %}" class="card-img-top" alt="..."
+ class="card-img-top" alt="...">
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+              card's content.</p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-3 col-sm-3 col-md-3">
+        <div class="card" style="width: 18rem;">
+          <img src="{% static 'home/vision-hub.png' %}" class="card-img-top" alt="..."
+ class="card-img-top" alt="...">
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+              card's content.</p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-3 col-sm-3 col-md-3">
+        <div class="card" style="width: 18rem;">
+          <img src="{% static 'home/vision-hub.png' %}" class="card-img-top" alt="..."
+ class="card-img-top" alt="...">
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+              card's content.</p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-3 col-sm-3 col-md-3">
+        <div class="card" style="width: 18rem;">
+          <img src="{% static 'home/vision-hub.png' %}" class="card-img-top" alt="..."
+ class="card-img-top" alt="...">
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+              card's content.</p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+      </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <a class="carousel-control-prev " href="#demo" role="button" data-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="sr-only">Previous</span>
+      </a>
+      <a class="carousel-control-next" href="#demo" role="button" data-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="sr-only">Next</span>
+      </a>
+  </section>
+   </main>
+     <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section contact">
+        <h2 class="logo"><span>VISION-HUB</span></h2>
+        <p>
+          <i class="fa fa-envelope"></i>
+          <b>{% if company %}{{ company.Company_Email }}{% endif %}</b>
+        </p>
+        <p>
+          <i class="fa fa-phone"></i>
+          <b>+{% if company %}{{ company.Company_Mobile }}{% endif %}</b>
+        </p>
+        <p class="copyright">
+          © 2026 Vision Hub Limited. All Rights Reserved.
+        </p>
+        <div class="footer-links-below" style="margin-top:10px;">
+          <a href="{% url 'about' %}" style="color:white; font-weight:bold; margin-right:18px; text-decoration:none;">About Us</a>
+          <a href="{% url 'contact' %}" style="color:white; font-weight:bold; text-decoration:none;">Contact Us</a>
+        </div>
+      </div>
+
+      <div class="footer-section logo-nav">
+       
+        <nav class="footer-nav">
+          <b style="color: #4fd1d9;font-size: 28px;">Follow Us On</b>
+          <div class="left-links">
+            
+            <div class="social-item">
+              <img src="https://cdn.pixabay.com/photo/2021/06/15/12/14/instagram-6338393_1280.png" alt="Instagram" >
+              <span class="social-text"style="color:white">Instagram</span>
+            </div>
+            <div class="social-item">
+              <img src="https://images.icon-icons.com/4048/PNG/512/twitter_logo_icon_257008.png" alt="Twitter" >
+              <span class="social-text"style="color: white">Twitter</span>
+            </div>
+            <a href="{% url 'about' %}"><b>About Us</b></a>
+            <a href="{% url 'contact' %}"><b>Contact Us</b></a>
+          </div>
+          <div class="right-links">
+            <b style="color: #4fd1d9;font-size: 28px;">Categories</b>
+            <a href="{% url 'contactlens' %}"><b>Contact Lenses</b></a>
+            <a href="{% url 'computerglasses' %}"><b>Computerglasses</b></a>
+            <a href="{% url 'eyeglasses' %}"><b>Eyeglasses</b></a>
+            <a href="{% url 'sunglasses' %}"><b>Sunglasses</b></a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-section address">
+        <h3><b>Address</b></h3>
+        <p><b>{% if company %}{{ company.Company_Address }}, {{ company.Area_Pincode.Area_Name }} - {{ company.Area_Pincode.Area_Pincode }}, {{ company.Area_Pincode.City.City_Name }}{% endif %}</b>
+</p>    
+      </div>
+    </div>
+  </footer>
+    <!-- Optional JavaScript -->
+    {# Removed auto-redirect to /home/ since index is the default landing page #}
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js" integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
+    <script>
+      // Auto-move carousel every 1 seconds
+      $(document).ready(function() {
+        $('#demo').carousel({
+          interval: 1000 // Change slide every 1 second
+        });
+      });
+    </script>
+  </body>
+  </html>

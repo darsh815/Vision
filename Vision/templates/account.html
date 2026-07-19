@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Account - Vision Hub</title>
+  <style>
+    :root{
+      --primary: #007b83;
+      --muted: #6b6b6b;
+      --card-bg: #ffffff;
+      --page-bg: #f9f7f4;
+    }
+    body { font-family: Poppins, Arial, sans-serif; background:var(--page-bg); padding:24px; color:#222 }
+    .card { max-width:960px; margin:32px auto; background:var(--card-bg); padding:28px; border-radius:12px; box-shadow:0 6px 18px rgba(11,11,11,0.06) }
+    .card-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px }
+    .title { font-size:20px; font-weight:700 }
+    .subtitle { color:var(--muted); font-size:14px }
+
+    .profile-row { display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap }
+    .left { width:200px; min-width:160px }
+    .right { flex:1 }
+
+    .avatar {
+      width:120px; height:120px; border-radius:50%; background:linear-gradient(135deg,var(--primary),#00b5b7);
+      display:flex; align-items:center; justify-content:center; color:white; font-size:40px; font-weight:700; box-shadow:0 6px 12px rgba(0,0,0,0.08)
+    }
+    .field { margin-bottom:14px }
+    .label { display:block; font-size:13px; color:var(--muted); font-weight:600; margin-bottom:6px }
+    .value { font-size:15px; color:#111 }
+
+    .actions { margin-top:18px }
+    .btn { display:inline-block; padding:10px 14px; border-radius:8px; text-decoration:none; font-weight:600 }
+    .btn-primary { background:var(--primary); color:white }
+    .btn-ghost { background:transparent; color:var(--muted); border:1px solid rgba(0,0,0,0.06); margin-left:10px }
+
+    @media (max-width:700px){
+      .profile-row{ flex-direction:column }
+      .left{ width:100%; display:flex; justify-content:center }
+      .avatar{ width:96px; height:96px; font-size:32px }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="title">Account</div>
+        <div class="subtitle">Manage your account and profile information</div>
+      </div>
+      <div class="actions">
+          <a class="btn btn-primary" href="{% url 'account_edit' %}">Edit Profile</a>
+          <a class="btn btn-ghost" href="{% url 'logout' %}">Log out</a>
+      </div>
+    </div>
+
+    <div class="profile-row">
+      <div class="left">
+        <div class="avatar">
+          {% if user.first_name %}
+            {{ user.first_name|slice:":1"|upper }}
+          {% else %}
+            {{ user.username|slice:":1"|upper }}
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="field">
+          <span class="label">Name</span>
+          <div class="value">{{ user.first_name|default:user.username }}</div>
+        </div>
+
+        <div class="field">
+          <span class="label">Email</span>
+          <div class="value">{{ user.email }}</div>
+        </div>
+
+        <div class="field">
+          <span class="label">Phone</span>
+          <div class="value">{{ profile.phone|default:"-" }}</div>
+        </div>
+
+        <div class="field">
+          <span class="label">Gender</span>
+          <div class="value">{{ profile.gender|default:"-" }}</div>
+        </div>
+
+        <div class="field">
+          <span class="label">City</span>
+          <div class="value">{{ profile.city|default:"-" }}</div>
+        </div>
+
+        <div class="field">
+          <span class="label">State</span>
+          <div class="value">{{ profile.state|default:"-" }}</div>
+        </div>
+
+        <div class="field">
+          <span class="label">Address</span>
+          <div class="value">{{ profile.address|default:"-" }}</div>
+        </div>
+
+        <div class="field">
+          <span class="label">Pincode</span>
+          <div class="value">{{ profile.pincode|default:"-" }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

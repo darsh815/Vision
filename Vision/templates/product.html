@@ -1,0 +1,1141 @@
+{% extends "basic.html" %}
+{%block title%}Vision Hub{%endblock%}
+{%block css%}
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+/* Toast message for add-to-cart */
+#cart-toast-message {
+  visibility: hidden;
+  min-width: 260px;
+  background: white;
+  color: #222;
+  text-align: left;
+  border-radius: 12px;
+  padding: 16px 32px 16px 56px;
+  position: fixed;
+  z-index: 9999;
+  left: 50%;
+  top: 120px;
+  font-size: 17px;
+  font-weight: 600;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.4s, visibility 0.4s;
+  box-shadow: 0 6px 24px rgba(34, 197, 94, 0.18), 0 1.5px 6px rgba(0, 0, 0, 0.1);
+  border: 2px solid #2196F3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#cart-toast-message .toast-icon {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  color: #67a025;
+  background: #fff;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.1);
+}
+
+#cart-toast-message.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+:root
+{
+  --navbar-height: 120px;
+  --footer-height: 150px;
+}
+
+html, body 
+{
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  
+}
+
+.carousel-section
+{
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - (var(--navbar-height) + var(--footer-height)));
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+  background-color: white;
+  
+}
+body > * 
+{
+  flex-shrink: 0;
+  background-color: white;
+}
+
+main 
+{
+  flex: 1;
+}
+
+html 
+{
+  scroll-behavior: smooth;
+}
+
+body 
+{
+  background-color: #f9f7f4;
+  padding-top: 40px; /* to accommodate fixed navbar and menu bar */
+}
+
+/* Product detail layout */
+.product-detail-wrapper {
+  max-width: 1200px;
+  margin: 90px auto 48px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: linear-gradient(180deg, #fdfefe 0%, #f7fbff 100%);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #5a6473;
+}
+
+.breadcrumb a {
+  color: #0b0b45;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) 1.05fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.product-panel {
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px 22px;
+  border: 1px solid #e7edf5;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
+}
+
+.primary-image {
+  width: 100%;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f3f7fb, #eef2f5);
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.primary-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.thumbs-carousel {
+  margin-top: 18px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.thumbs-viewport {
+  overflow-x: auto;
+  flex: 1;
+  padding: 6px 2px;
+}
+
+.thumbs-track {
+  display: flex;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+
+.thumb-item {
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  background: #fff;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid #e4e7ec;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.thumb-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.thumb-item.active {
+  outline: 2px solid #00a3ff;
+  box-shadow: 0 6px 14px rgba(0, 163, 255, 0.24);
+}
+
+.thumbs-btn {
+  background: #fff;
+  color: #333;
+  border: 1px solid #ddd;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.thumbs-btn:hover {
+  background: #f5f5f5;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e9f4ff, #d5ecff);
+  color: #0b0b45;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.rating-pill {
+  background: linear-gradient(135deg, #fff4e0, #ffe7c2);
+  color: #b87000;
+}
+
+.product-title {
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1c2430;
+}
+
+.meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #5a6473;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.meta-line span {
+  font-weight: 600;
+  color: #1c2430;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.price-tag {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0b0b45;
+}
+
+.subtext {
+  font-size: 14px;
+  color: #6b7380;
+}
+
+.cta-row {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.qty-input {
+  width: 80px;
+  padding: 8px 10px;
+  border: 1px solid #d7dce3;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #00b3ff, #34e2ff);
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 150, 255, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 150, 255, 0.4);
+}
+
+.btn-ghost {
+  background: #F1D7A7;
+  color: #0b0b45;
+  border: 1px solid #c9a65f;
+  padding: 12px 20px;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: #e9c07a;
+  border-color: #b89950;
+}
+
+.btn-wishlist {
+  background: linear-gradient(135deg, #e9c07a, #d7a956);
+  border: 1px solid #c9a65f;
+  color: #1c2430;
+  box-shadow: 0 8px 18px rgba(219, 176, 99, 0.35);
+}
+
+.btn-wishlist:hover {
+  background: #d2ae69;
+  border-color: #b99552;
+  box-shadow: 0 10px 22px rgba(219, 176, 99, 0.45);
+}
+
+.feature-card {
+  margin-top: 18px;
+  padding: 14px 0 4px;
+  border-top: 1px solid #eef0f4;
+}
+
+.feature-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.feature-item {
+  background: linear-gradient(135deg, #fdfefe, #f6fbff);
+  border: 1px solid #e9eef5;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.feature-item dt {
+  font-weight: 700;
+  color: #1c2430;
+  margin-bottom: 2px;
+}
+
+.feature-item dd {
+  margin: 0;
+  color: #5a6473;
+  font-weight: 500;
+}
+
+.ratings-block {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid #eef0f4;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-card {
+  background: #f9fbff;
+  border: 1px solid #e0e7f1;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  color: #1c2430;
+}
+
+.review-stars {
+  color: #ffb400;
+  font-size: 16px;
+}
+
+.review-text {
+  font-size: 14px;
+  color: #334155;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background-color: #F1D7A7;
+  color: #0b0b45;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  border: 1px solid #c9a65f;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.back-button:hover {
+  background-color: #e9c07a;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.back-button:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.back-link {
+  color: #0b0b45;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Navbar styles */
+.navbar
+{
+  position: fixed;
+  top: 0;
+  z-index: 1200;
+  background: black;
+  color: white;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  padding: 10px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+} 
+
+.navbar-left 
+{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-left img 
+{
+  height: 40px;
+
+}
+
+.navbar-left .names 
+{
+  color: White;
+  font-weight: 600;
+  font-size: 25px;
+}
+
+.navbar-center 
+{
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+}
+
+.navbar-center input
+{
+  width: 100%;
+  max-width: 500px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.navbar-center input:focus
+{
+  border: 1px solid #e0f7f7;
+  box-shadow: 0 0 5px rgba(224, 247, 247, 0.5);
+}
+
+.btn-outline-success
+{
+  background-color: white;
+  color: black;
+  border: none;
+  padding: 10px 35px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-success:hover 
+{
+  background-color: #e0f7f7;
+  color: #004f51;
+  transform: scale(1.05);
+}
+
+.navbar-right
+{
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar-right a 
+{
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 18px;
+  position: relative;
+  z-index: 2000; /* Ensure these links are clickable */
+}
+
+.navbar-right a:hover 
+{
+  color: #F1D7A7;
+}
+
+.navbar-right i 
+{
+  margin-right: 6px;
+}
+
+/* Menu bar styles */
+.menu-bar
+{
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  z-index: 1100; /* under navbar but above content */
+  background: #F1D7A7;
+  color: #0b0b45;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  flex-wrap: wrap;
+}
+
+.menu-items 
+{
+  display: flex;
+  gap: 76px;
+  flex-wrap: wrap;
+}
+
+.dropdown 
+{
+  position: relative;
+  z-index: 10;
+}
+
+.dropdown-content 
+{
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 100;
+  border-radius: 4px;
+  overflow: hidden;
+  pointer-events: auto; /* Ensure it's clickable */
+}
+
+.dropdown-content a 
+{
+  color: #0b0b45;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.dropdown-content a:hover
+{
+  background-color:black;
+  color: #007b83;
+}
+
+.dropdown:hover .dropdown-content
+{
+  display: block;
+}
+
+.menu-items a
+{
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.menu-items a:hover
+{
+  color: white;
+}
+
+.btn-try
+{
+  background-color: white;
+  color: #007b83;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-try:hover
+{
+  background-color: #e0f7f7;
+}
+
+/* Footer styles */
+.site-footer 
+{
+  background: #1F1F1F;
+  height:auto;
+  color: white;
+  padding: 10px 15px;
+  font-family: Arial, sans-serif; 
+  
+}
+
+.site-footer h
+{
+  color: white;
+}
+
+.footer-content
+{
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  
+}
+
+.footer-section
+{
+  flex: 1;
+  min-width: 150px;
+  margin: 10px;
+}
+
+.footer-section.contact h3 
+{
+  color: white;
+
+}
+
+.footer-section.address h3 
+{
+  color: white;
+}
+
+.logo
+{
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  space-between: 5px;
+}
+
+.logo-black
+{
+  color: white;
+}
+
+
+
+.footer-nav a
+{
+  display: inline-block;
+  margin: 5px 10px;
+  color: white;
+  text-decoration: none;
+}
+
+.footer-nav a:hover
+{
+  color: #F1D7A7;
+  text-decoration: underline;
+}
+
+.footer-section.contact p 
+{
+  margin: 0;
+}
+
+/* Responsive tweaks */
+@media (max-width: 992px) 
+{
+  .navbar-center 
+  {
+    order: 3;
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  .navbar 
+  {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-bar 
+  {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 600px)
+{
+  .navbar-left .phone 
+  {
+    display: none;
+  }
+
+  .menu-items 
+  {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-content
+  {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-section 
+  {
+    margin-bottom: 20px;
+  }
+  }
+
+{%endblock%}
+
+{%block body%}
+<!-- Toast Notification for Add to Cart -->
+<div id="cart-toast-message">
+  <span class="toast-icon" style="display:none;"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="11" fill="#2196F3"/><path d="M6.5 11.5L10 15L15.5 8.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="toast-text">Product added to cart successfully!</span>
+</div>
+<main class="product-detail-wrapper">
+  
+
+  <div class="product-grid">
+    <div class="product-panel">
+      {% with main_image=image_urls|first %}
+        <div id="main-image" class="primary-image">
+          {% if main_image %}
+            <img id="main-image-img" src="{{ main_image }}" alt="{{ product.Product_Description }}" />
+          {% else %}
+            <div class="subtext">No image available</div>
+          {% endif %}
+        </div>
+      {% endwith %}
+      {% if image_urls %}
+      <div class="thumbs-carousel" role="region" aria-label="Product images">
+        <div class="thumbs-viewport">
+          <div class="thumbs-track">
+            {% for url in image_urls %}
+              <img src="{{ url }}" alt="Image {{ forloop.counter }}" class="thumb-item{% if forloop.first %} active{% endif %}" data-full="{{ url }}" />
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="product-panel">
+      <div class="pill-row">
+        {% if category_name %}<span class="pill">{{ category_name }}</span>{% endif %}
+        {% if subcategory_name %}<span class="pill">{{ subcategory_name }}</span>{% endif %}
+        {% if rating_count %}<span class="pill rating-pill">{{ avg_rating }}/5 • {{ rating_count }} reviews</span>{% endif %}
+      </div>
+
+      <h1 class="product-title">Product-Description:</h1>
+      <p>{{ product.Product_Description }}</p>
+      <div class="meta-line">
+        <span>Brand:</span> {{ brand_name }}
+        {% if category_name %}<span>Category:</span> {{ category_name }}{% endif %}
+        {% if subcategory_name %}<span>Type:</span> {{ subcategory_name }}{% endif %}
+      </div>
+      
+      <div class="price-row">
+        <div class="price-tag">₹ {{ product.Product_Price }}</div>
+        {% if rating_count %}
+          <div class="subtext">{{ avg_stars }} {{ avg_rating }}/5</div>
+        {% else %}
+          <div class="subtext">No reviews yet</div>
+        {% endif %}
+      </div>
+
+      {% if feature %}
+      {% with category_name|lower as cat_lower %}
+      <div class="feature-card">
+        <div class="feature-title">Features</div>
+        <div class="feature-grid">
+          {% if not cat_lower or 'sun' not in cat_lower %}
+          <div class="feature-item"><dt>Frame Color</dt><dd>{{ feature.Frame_Color }}</dd></div>
+          {% endif %}
+          <div class="feature-item"><dt>Frame Shape</dt><dd>{{ feature.Frame_Shape }}</dd></div>
+          <div class="feature-item"><dt>Frame Size</dt><dd>{{ feature.Frame_Size }}</dd></div>
+          <div class="feature-item"><dt>Frame Material</dt><dd>{{ feature.Frame_Material }}</dd></div>
+          {% if feature.Lens_Color %}<div class="feature-item"><dt>Lens Color</dt><dd>{{ feature.Lens_Color }}</dd></div>{% endif %}
+          {% if feature.Lens_Technology %}
+            {% if not cat_lower or 'sun' not in cat_lower %}
+              <div class="feature-item"><dt>Lens Technology</dt><dd>{{ feature.Lens_Technology }}</dd></div>
+            {% endif %}
+          {% endif %}
+          {% if feature.Disposability %}
+            {% if not cat_lower or 'sun' not in cat_lower %}
+              <div class="feature-item"><dt>Disposability</dt><dd>{{ feature.Disposability }}</dd></div>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+      {% endwith %}
+      {% endif %}
+
+      <div class="cta-row">
+        <form action="{% url 'add_to_cart' %}" method="post" style="display:flex; gap:10px; align-items:center;">
+          {% csrf_token %}
+          <input type="hidden" name="product_id" value="{{ product.Product_id }}" />
+          <label for="qty" style="font-weight:700; color:#1c2430;">Qty</label>
+          <input id="qty" class="qty-input" type="number" min="1" value="1" name="quantity" />
+          <button type="submit" class="btn-primary">Add to Cart</button>
+        </form>
+        <form action="{% url 'add_to_wishlist' %}" method="post" id="wishlist-form">
+          {% csrf_token %}
+          <input type="hidden" name="product_id" value="{{ product.Product_id }}" />
+          <button type="submit" class="btn-ghost btn-wishlist">Add to Wishlist</button>
+        </form>
+      </div>
+
+      <div class="ratings-block">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h3 style="margin:0; font-size:18px; font-weight:800;">Ratings &amp; Feedback</h3>
+          {% if rating_count %}<span class="pill rating-pill">{{ avg_rating }}/5</span>{% endif %}
+        </div>
+        {% if rating_count %}
+          <div class="subtext">{{ rating_count }} review{{ rating_count|pluralize }}</div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            {% for fb in feedback_items %}
+              <div class="review-card">
+                <div class="review-head">
+                  <span>{{ fb.user }}</span>
+                  {% if fb.date %}<span class="subtext">{{ fb.date }}</span>{% endif %}
+                </div>
+                <div class="review-stars">{{ fb.stars }}</div>
+                {% if fb.text %}<div class="review-text">{{ fb.text }}</div>{% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="subtext">No ratings yet. Be the first to review.</div>
+        {% endif %}
+
+        {% if request.user.is_authenticated %}
+        <div class="submit-review" style="margin-top:6px;">
+          <h4 style="font-size:16px; font-weight:700; margin-bottom:8px;">Your Review</h4>
+          <form action="{% url 'product_detail' product.Product_id %}" method="post" style="display:flex; flex-direction:column; gap:10px;">
+            {% csrf_token %}
+            <div style="display:flex; gap:12px; align-items:center;">
+              <label for="rating" style="font-weight:600;">Rating</label>
+              <select id="rating" name="rating" style="padding:8px 10px; border:1px solid #d7dce3; border-radius:8px;">
+                <option value="1" {% if user_review and user_review.Rating == 1 %}selected{% endif %}>1</option>
+                <option value="2" {% if user_review and user_review.Rating == 2 %}selected{% endif %}>2</option>
+                <option value="3" {% if user_review and user_review.Rating == 3 %}selected{% endif %}>3</option>
+                <option value="4" {% if user_review and user_review.Rating == 4 %}selected{% endif %}>4</option>
+                <option value="5" {% if user_review and user_review.Rating == 5 %}selected{% endif %}>5</option>
+              </select>
+            </div>
+            <div>
+              <label for="feedback" style="font-weight:600;">Feedback</label>
+              <textarea id="feedback" name="feedback" rows="3" maxlength="100" style="width:100%; padding:10px; border:1px solid #d7dce3; border-radius:8px;">{% if user_review %}{{ user_review.Feedback_Details }}{% endif %}</textarea>
+            </div>
+            <div>
+              <button type="submit" class="btn-ghost">Submit Review</button>
+            </div>
+          </form>
+        </div>
+        {% else %}
+          <div class="subtext">Please <a href="{% url 'login' %}" class="back-link">login</a> to write a review.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:18px;">
+    <button onclick="history.back()" class="back-button">
+      <span style="font-size: 18px;">←</span>
+      <span>Back</span>
+    </button>
+  </div>
+</main>
+<script>
+  (function(){
+    const mainImg = document.getElementById('main-image-img');
+    const viewport = document.querySelector('.thumbs-viewport');
+    const track = document.querySelector('.thumbs-track');
+    const items = track ? track.querySelectorAll('.thumb-item') : [];
+    const prevBtn = document.querySelector('.thumbs-prev');
+    const nextBtn = document.querySelector('.thumbs-next');
+
+    if (!viewport || !track || items.length === 0 || !mainImg) return;
+
+    function setActive(imgEl){
+      items.forEach(i => i.classList.remove('active'));
+      imgEl.classList.add('active');
+      const full = imgEl.getAttribute('data-full') || imgEl.src;
+      mainImg.src = full;
+      mainImg.alt = imgEl.alt || 'Product image';
+    }
+
+    items.forEach(img => {
+      img.addEventListener('click', () => setActive(img));
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActive(img); }
+      });
+      img.tabIndex = 0;
+      img.setAttribute('role','button');
+      img.setAttribute('aria-label','View image');
+    });
+
+    function scrollByPage(dir){
+      const amount = Math.max(100, Math.floor(viewport.clientWidth * 0.9));
+      viewport.scrollBy({ left: dir * amount, behavior: 'smooth' });
+    }
+    prevBtn && prevBtn.addEventListener('click', () => scrollByPage(-1));
+    nextBtn && nextBtn.addEventListener('click', () => scrollByPage(1));
+
+    // Wheel to scroll thumbnails
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      viewport.scrollLeft += e.deltaY;
+    }, { passive: false });
+  })();
+
+  // Toast helper for cart actions (mirrors computerglasses page)
+  function showCartToast(message) {
+    var toast = document.getElementById('cart-toast-message');
+    if (!toast) return;
+    var icon = toast.querySelector('.toast-icon');
+    var text = toast.querySelector('.toast-text');
+    if (icon) icon.style.display = 'flex';
+    if (text) text.textContent = message || 'Product added to cart successfully!';
+    toast.className = 'show';
+    setTimeout(function(){ toast.className = toast.className.replace('show', ''); }, 2200);
+  }
+
+  // Intercept Add to Cart submits on product page to show toast
+  document.addEventListener('submit', function(e) {
+    const form = e.target;
+    const addToCartUrl = '{% url "add_to_cart" %}';
+    if (form && form.getAttribute('action') === addToCartUrl) {
+      e.preventDefault();
+      if (window._cartToastShown) return;
+      window._cartToastShown = true;
+      const formData = new FormData(form);
+      fetch(addToCartUrl, {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          if (typeof updateCartCount === 'function') {
+            updateCartCount();
+          }
+          showCartToast('Product Added To Cart Successfully');
+        } else if (data.message) {
+          showCartToast(data.message);
+        }
+        setTimeout(() => { window._cartToastShown = false; }, 2500);
+      })
+      .catch(err => {
+        window._cartToastShown = false;
+        console.error('Error:', err);
+        showCartToast('Could not add to cart');
+      });
+    }
+  });
+
+// Intercept Add to Wishlist submit on product page to update badge immediately
+document.addEventListener('submit', function(e) {
+  const form = e.target;
+  const addToWishlistUrl = '{% url "add_to_wishlist" %}';
+  if (form && form.getAttribute('action') === addToWishlistUrl) {
+    e.preventDefault();
+    if (window._wishlistToastShown) return;
+    window._wishlistToastShown = true;
+    const formData = new FormData(form);
+    fetch(addToWishlistUrl, {
+      method: 'POST',
+      headers: { 'X-Requested-With': 'XMLHttpRequest' },
+      body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        if (typeof updateWishlistCount === 'function') {
+          updateWishlistCount();
+        }
+        showCartToast('Product Added To Wishlist Successfully');
+      } else if (data.message) {
+        showCartToast(data.message);
+      }
+      setTimeout(() => { window._wishlistToastShown = false; }, 2500);
+    })
+    .catch(err => {
+      window._wishlistToastShown = false;
+      console.error('Error:', err);
+      showCartToast('Could not add to wishlist');
+    });
+  }
+});
+
+// Intercept rating/feedback form submission for AJAX update
+document.addEventListener('submit', function(e) {
+  const form = e.target;
+  const productDetailUrl = '{% url "product_detail" product.Product_id %}';
+  if (form && form.getAttribute('action') === productDetailUrl && form.querySelector('#rating')) {
+    e.preventDefault();
+    const formData = new FormData(form);
+    
+    fetch(productDetailUrl, {
+      method: 'POST',
+      headers: { 'X-Requested-With': 'XMLHttpRequest' },
+      body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        showCartToast('Your review has been saved!');
+        
+        // Update the ratings display on current page
+        const ratingPill = document.querySelector('.rating-pill');
+        const avgStarsDisplay = document.querySelector('.subtext');
+        if (ratingPill && data.rating_count > 0) {
+          ratingPill.textContent = data.avg_rating + '/5 • ' + data.rating_count + ' reviews';
+        }
+        
+        // Broadcast to other tabs/pages via localStorage
+        const ratingUpdate = {
+          product_id: data.product_id,
+          avg_rating: data.avg_rating,
+          avg_stars: data.avg_stars,
+          rating_count: data.rating_count,
+          timestamp: Date.now()
+        };
+        localStorage.setItem('rating_updated', JSON.stringify(ratingUpdate));
+        
+        // Trigger storage event manually for current tab
+        window.dispatchEvent(new CustomEvent('rating_updated', { detail: ratingUpdate }));
+        
+        // Reload page to show updated feedback list
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
+      } else if (data.error) {
+        showCartToast(data.error);
+      }
+    })
+    .catch(err => {
+      console.error('Error submitting review:', err);
+      showCartToast('Could not submit review. Please try again.');
+    });
+  }
+});
+</script>
+
+{%endblock%}

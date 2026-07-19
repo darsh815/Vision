@@ -1,0 +1,796 @@
+
+{% extends "basic.html" %}
+{%block title%}Vision Hub{%endblock%}
+{%block css%}
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+:root
+{
+  --navbar-height: 120px;
+  --footer-height: 150px;
+}
+
+html, body 
+{
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  
+}
+
+.carousel-section
+{
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - (var(--navbar-height) + var(--footer-height)));
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+  background-color: white;
+  
+}
+body > * 
+{
+  flex-shrink: 0;
+  background-color: white;
+}
+
+main 
+{
+  flex: 1;
+}
+
+html 
+{
+  scroll-behavior: smooth;
+}
+
+body 
+{
+  background-color: #f9f7f4;
+}
+
+/* Navbar styles */
+.navbar
+{
+  position: relative;
+  z-index: 1000;
+  background: black;
+  color: white;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  padding: 10px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+} 
+
+.navbar-left 
+{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-left img 
+{
+  height: 40px;
+
+}
+
+.navbar-left .names 
+{
+  color: White;
+  font-weight: 600;
+  font-size: 25px;
+}
+
+.navbar-center 
+{
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+}
+
+.navbar-center input
+{
+  width: 100%;
+  max-width: 500px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.navbar-center input:focus
+{
+  border: 1px solid #e0f7f7;
+  box-shadow: 0 0 5px rgba(224, 247, 247, 0.5);
+}
+
+.btn-outline-success
+{
+  background-color: white;
+  color: black;
+  border: none;
+  padding: 10px 35px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-success:hover 
+{
+  background-color: #e0f7f7;
+  color: #004f51;
+  transform: scale(1.05);
+}
+
+.navbar-right
+{
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar-right a 
+{
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 18px;
+  position: relative;
+  z-index: 2000; /* Ensure these links are clickable */
+}
+
+.navbar-right a:hover 
+{
+  color: #F1D7A7;
+}
+
+.navbar-right i 
+{
+  margin-right: 6px;
+}
+
+/* Menu bar styles */
+.menu-bar
+{
+  background: #F1D7A7;
+  color: #0b0b45;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 900; /* keeps it under dropdown */
+}
+
+.menu-items 
+{
+  display: flex;
+  gap: 76px;
+  flex-wrap: wrap;
+}
+
+.dropdown 
+{
+  position: relative;
+  z-index: 10;
+}
+
+.dropdown-content 
+{
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 100;
+  border-radius: 4px;
+  overflow: hidden;
+  pointer-events: auto; /* Ensure it's clickable */
+}
+
+.dropdown-content a 
+{
+  color: #0b0b45;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.dropdown-content a:hover
+{
+  background-color:black;
+  color: #007b83;
+}
+
+.dropdown:hover .dropdown-content
+{
+  display: block;
+}
+
+.menu-items a
+{
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.menu-items a:hover
+{
+  color: white;
+}
+
+.btn-try
+{
+  background-color: white;
+  color: #007b83;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-try:hover
+{
+  background-color: #e0f7f7;
+}
+    /* Contact Us Page Styles */
+.contact-us 
+{
+  background: #f9f7f4;
+  padding: 3rem 1rem;
+  font-family: 'Poppins', Arial, sans-serif;
+  color: #333;
+  min-height: 80vh;
+}
+
+.contact-header
+{
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.contact-header h1 
+{
+  color: #2c3e50;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.contact-header p 
+{
+  color: #555;
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.contact-cards-container 
+{
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.contact-card
+{
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  flex: 1;
+  min-width: 280px;
+  max-width: 350px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.contact-card:hover
+{
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.contact-card-icon
+{
+  width: 60px;
+  height: 60px;
+  background: #FFF4E6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 2rem;
+}
+
+.contact-card h2
+{
+  color: #2c3e50;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.contact-card p
+{
+  color: #666;
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.contact-card .phone-number
+{
+  color: #2c3e50;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 1rem 0;
+}
+
+.contact-card .email-address
+{
+  color: #2c3e50;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 1rem 0;
+  word-break: break-word;
+}
+
+.contact-card .subtitle
+{
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-btn
+{
+  background: #D4A054;
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  margin-top: 1rem;
+}
+
+.contact-btn:hover
+{
+  background: #B88B3D;
+  transform: scale(1.05);
+}
+
+.inquiry-section
+{
+  background: #FFF8E7;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-radius: 12px;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.inquiry-content
+{
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.inquiry-icon
+{
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+}
+
+.inquiry-icon img
+{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.inquiry-text
+{
+  flex: 1;
+}
+
+.inquiry-text h2
+{
+  color: #2c3e50;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.inquiry-buttons
+{
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.inquiry-btn
+{
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+}
+
+.inquiry-btn-primary
+{
+  background: #D4A054;
+  color: white;
+}
+
+.inquiry-btn-primary:hover
+{
+  background: #D4A054;
+  transform: scale(1.05);
+}
+
+.inquiry-btn-secondary
+{
+  background: #D4A054;
+  color: white;
+}
+
+.inquiry-btn-secondary:hover
+{
+  background: #B88B3D;
+  transform: scale(1.05);
+}
+
+.inquiry-map
+{
+  flex: 1;
+  min-width: 300px;
+  min-height: 250px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.inquiry-map iframe
+{
+  width: 100%;
+  height: 100%;
+  border: none;
+  min-height: 250px;
+}
+
+.map-placeholder
+{
+  width: 100%;
+  height: 100%;
+  background: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.map-placeholder img
+{
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px)
+{
+  .contact-cards-container
+  {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-card
+  {
+    max-width: 100%;
+  }
+
+  .inquiry-section
+  {
+    flex-direction: column;
+  }
+
+  .inquiry-content
+  {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .inquiry-buttons
+  {
+    justify-content: center;
+  }
+}
+
+.btn-submit:hover 
+{
+  background-color: #005f8a;
+}
+
+
+/* Footer styles */
+.site-footer 
+{
+  background: #1F1F1F;
+  height:auto;
+  color: white;
+  padding: 10px 15px;
+  font-family: Arial, sans-serif; 
+}
+
+.site-footer h
+{
+  color: white;
+  
+}
+
+.footer-content
+{
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  
+}
+
+
+.footer-section
+{
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-section.contact h3 
+{
+  color: white;
+  
+
+}
+
+.footer-section.address h3 
+{
+  color: white;
+}
+
+.logo
+{
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  space-between: 5px;
+}
+
+.logo-black
+{
+  color: white;
+}
+
+
+
+.footer-nav a
+{
+  display: inline-block;
+  margin: 5px 10px;
+  color: white;
+  text-decoration: none;
+}
+
+.footer-nav a:hover
+{
+  color: #F1D7A7;
+  text-decoration: underline;
+}
+
+.footer-section.contact p 
+{
+  margin: 0;
+}
+
+/* Fix Footer Font Size */
+
+
+
+/* Responsive tweaks */
+@media (max-width: 992px) 
+{
+  .navbar-center 
+  {
+    order: 3;
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  .navbar 
+  {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-bar 
+  {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 600px)
+{
+  .navbar-left .phone 
+  {
+    display: none;
+  }
+
+  .menu-items 
+  {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-content
+  {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-section 
+  {
+    margin-bottom: 20px;
+  }
+  
+
+
+}
+
+{%endblock%}
+
+{%block body%}
+ 
+  <section class="contact-us">
+    <!-- Header Section -->
+    <div class="contact-header">
+      <h1>Contact Us</h1>
+      <p>Have a question, need help choosing the perfect frame, or just want to say hello? We're here for you.</p>
+    </div>
+
+    <!-- Contact Cards -->
+    <div class="contact-cards-container">
+      <!-- Our Store Card -->
+      <div class="contact-card">
+        <div class="contact-card-icon" style="background: #FFF4E6;">
+          📍
+        </div>
+        <h2>Our Store</h2>
+        <p>{% if company %}{{ company.Company_Address }}, {{ company.Area_Pincode.Area_Name }} - {{ company.Area_Pincode.Area_Pincode }}, {{ company.Area_Pincode.City.City_Name }}{% else %}L-8, Swastik Plaza, Near S.P.Colony, Stadium Road, Naranpura - 380013{% endif %}</p>
+        <a href="https://maps.app.goo.gl/hV8bkzr4EkfkdgL86" target="_blank" class="contact-btn">
+          📍 View on Map
+        </a>
+      </div>
+
+      <!-- Call Us Card -->
+      <div class="contact-card">
+        <div class="contact-card-icon" style="background: #FFF4E6;">
+          📞
+        </div>
+        <h2>Call Us</h2>
+        <p class="phone-number">{% if company %}{{ company.Company_Mobile }}{% else %}9429163227{% endif %}</p>
+        <p class="subtitle">Customer Care</p>
+        <div class="contact-btn" style="cursor:default">
+          📞 Call Now
+        </div>
+      </div>
+
+      <!-- Email Us Card -->
+      <div class="contact-card">
+        <div class="contact-card-icon" style="background: #FFF4E6;">
+          📧
+        </div>
+        <h2>Email Us</h2>
+        <p class="email-address">{% if company %}{{ company.Company_Email }}{% else %}support@visionhub@gmail.com{% endif %}</p>
+        <p class="subtitle">We reply within 24 hours</p>
+        <div class="contact-btn" style="cursor:default">
+         📧 Send Email 
+        </div>
+      </div>
+    </div>
+
+    <!-- Inquiry Section -->
+    <div class="inquiry-section">
+      <div class="inquiry-content">
+        <div class="inquiry-icon">
+          <!-- Inquiry Icon/Illustration -->
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="50" r="30" fill="#FFE4B5"/>
+            <rect x="60" y="80" width="80" height="80" rx="10" fill="#E8E8E8" stroke="#333" stroke-width="2"/>
+            <rect x="70" y="95" width="60" height="4" fill="#FFD700"/>
+            <rect x="70" y="110" width="60" height="4" fill="#FFD700"/>
+            <rect x="70" y="125" width="40" height="4" fill="#FFD700"/>
+            <circle cx="150" cy="40" r="10" fill="#87CEEB"/>
+            <circle cx="170" cy="60" r="8" fill="#87CEEB"/>
+            <path d="M 50 170 L 100 140 L 150 170" fill="#FFD700"/>
+          </svg>
+        </div>
+        <div class="inquiry-text">
+          <h2>Inquiry</h2>
+          <div class="inquiry-buttons">
+            <a href="{% url 'Inquiry' %}" class="inquiry-btn inquiry-btn-primary">
+              📧 Send Inquiry
+            </a>
+            <a href="{% url 'inquiry_status' %}" class="inquiry-btn inquiry-btn-secondary">
+              ✓ View Inquiry Status
+            </a>
+          </div>
+        </div>  
+      </div>
+
+      <!-- Map Section -->
+      <div class="inquiry-map">
+       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.4002002973516!2d72.55953841100289!3d23.045785115374333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e848935c8f44b%3A0xfb13751423e4a8f8!2sArihant%20Optics!5e0!3m2!1sen!2sus!4v1766846689323!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+{%endblock%}

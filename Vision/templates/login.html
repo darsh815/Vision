@@ -1,0 +1,80 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <style>
+body {
+  background-color: #f0f4f8;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.login-container {
+  background-color: white;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 420px;
+}
+.login-container h2 { text-align:center; margin-bottom:20px; color:#007b83 }
+.form-label { display:block; margin-bottom:8px; font-weight:500 }
+.form-control { width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:6px }
+.password-wrapper{ position:relative }
+.toggle-password{ position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer }
+.links{ text-align:center; margin-top:12px }
+.links a{ color:#007b83; text-decoration:none }
+button[type="submit"]{ width:100%; padding:12px; background:#007b83; color:white; border:none; border-radius:6px; font-weight:600 }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+    {% if error %}
+      <div style="margin:10px 0; padding:10px; border-radius:6px; background:#fdecea; color:#b71c1c;">
+        {{ error }}
+      </div>
+    {% endif %}
+    
+    <form method="post" action="{% url 'login' %}">
+      {% csrf_token %}
+      <label for="username" class="form-label">User Name</label>
+      <input class="form-control" type="text" id="username" name="username" placeholder="Enter your user name" autocomplete="new-password" value="" required />
+
+      <label for="password" class="form-label">Password</label>
+      <div class="password-wrapper">
+        <input class="form-control" type="password" id="password" name="password" placeholder="Enter your password" autocomplete="new-password" value="" required />
+        <span class="toggle-password" onclick="togglePassword()">👁️</span>
+      </div>
+
+      <button type="submit">Login</button>
+
+      <div class="links">
+        <a href="{% url 'forgot_password' %}">Forgot Password?</a><br>
+        <a href="{% url 'register' %}"> New User? Click here.</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Clear form fields on page load
+    window.addEventListener('load', function() {
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+    });
+
+    function togglePassword() {
+      const passwordInput = document.getElementById("password");
+      const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+      passwordInput.setAttribute("type", type);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+{% extends "basic.html" %}
+{% block title %}Inquiry Status{% endblock %}
+{%block css%}
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+:root
+{
+  --navbar-height: 120px;
+  --footer-height: 150px;
+}
+
+html, body 
+{
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  
+}
+
+.carousel-section
+{
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - (var(--navbar-height) + var(--footer-height)));
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+  background-color: white;
+  
+}
+body > * 
+{
+  flex-shrink: 0;
+  background-color: white;
+}
+
+main 
+{
+  flex: 1;
+}
+
+html 
+{
+  scroll-behavior: smooth;
+}
+
+body 
+{
+  background-color: #f9f7f4;
+}
+
+/* Navbar styles */
+.navbar
+{
+  position: relative;
+  z-index: 1000;
+  background: black;
+  color: white;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  padding: 10px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+} 
+
+.navbar-left 
+{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-left img 
+{
+  height: 40px;
+
+}
+
+.navbar-left .names 
+{
+  color: White;
+  font-weight: 600;
+  font-size: 25px;
+}
+
+.navbar-center 
+{
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+}
+
+.navbar-center input
+{
+  width: 100%;
+  max-width: 500px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.navbar-center input:focus
+{
+  border: 1px solid #e0f7f7;
+  box-shadow: 0 0 5px rgba(224, 247, 247, 0.5);
+}
+
+.btn-outline-success
+{
+  background-color: white;
+  color: black;
+  border: none;
+  padding: 10px 35px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-success:hover 
+{
+  background-color: #e0f7f7;
+  color: #004f51;
+  transform: scale(1.05);
+}
+
+.navbar-right
+{
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar-right a 
+{
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 18px;
+  position: relative;
+  z-index: 2000; /* Ensure these links are clickable */
+}
+
+.navbar-right a:hover 
+{
+  color: #F1D7A7;
+}
+
+.navbar-right i 
+{
+  margin-right: 6px;
+}
+
+/* Menu bar styles */
+.menu-bar
+{
+  background: #F1D7A7;
+  color: #0b0b45;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 900; /* keeps it under dropdown */
+}
+
+.menu-items 
+{
+  display: flex;
+  gap: 76px;
+  flex-wrap: wrap;
+}
+
+.dropdown 
+{
+  position: relative;
+  z-index: 10;
+}
+
+.dropdown-content 
+{
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 100;
+  border-radius: 4px;
+  overflow: hidden;
+  pointer-events: auto; /* Ensure it's clickable */
+}
+
+.dropdown-content a 
+{
+  color: #0b0b45;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.dropdown-content a:hover
+{
+  background-color:black;
+  color: #007b83;
+}
+
+.dropdown:hover .dropdown-content
+{
+  display: block;
+}
+
+.menu-items a
+{
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.menu-items a:hover
+{
+  color: white;
+}
+
+.btn-try
+{
+  background-color: white;
+  color: #007b83;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-try:hover
+{
+  background-color: #e0f7f7;
+}
+  .status-wrap {
+    width: min(720px, 92%);
+    margin: 40px auto;
+    padding: 24px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    display: grid;
+    gap: 18px;
+  }
+  .status-wrap h2 { margin: 0; color: #111827; }
+  .status-form { display: grid; gap: 14px; }
+  .status-form .row { display: grid; gap: 8px; }
+  .status-form label { font-weight: 600; color: #374151; }
+  .status-form input {
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #f9fafb;
+    font-size: 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .status-form input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    background: #fff;
+  }
+  .btn-primary {
+    justify-self: start;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary:hover { box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25); }
+  .btn-primary:active { transform: translateY(1px); }
+  .status-card {
+    padding: 14px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #f9fafb;
+  }
+  .status-line { font-weight: 700; color: #111827; }
+  .response-text { margin-top: 8px; color: #4b5563; }
+
+    .table-wrap { overflow-x: auto; }
+    .status-table { width: 100%; border-collapse: collapse; }
+    .status-table th, .status-table td { padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: left; font-size: 14px; }
+    .status-table th { background: #f3f4f6; color: #111827; }
+    .status-table tr:hover { background: #f9fafb; }
+    .status-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+    .status-pill.pending { background: #fef3c7; color: #92400e; }
+    .status-pill.in-progress { background: #e0f2fe; color: #075985; }
+    .status-pill.resolved { background: #dcfce7; color: #166534; }
+/* Footer styles */
+.site-footer 
+{
+  background: #1F1F1F;
+  height:auto;
+  color: white;
+  padding: 10px 15px;
+  font-family: Arial, sans-serif; 
+}
+
+.site-footer h
+{
+  color: white;
+  
+}
+
+.footer-content
+{
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  
+}
+
+
+.footer-section
+{
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-section.contact h3 
+{
+  color: white;
+  
+
+}
+
+.footer-section.address h3 
+{
+  color: white;
+}
+
+.logo
+{
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  space-between: 5px;
+}
+
+.logo-black
+{
+  color: white;
+}
+
+
+
+.footer-nav a
+{
+  display: inline-block;
+  margin: 5px 10px;
+  color: white;
+  text-decoration: none;
+}
+
+.footer-nav a:hover
+{
+  color: #F1D7A7;
+  text-decoration: underline;
+}
+
+.footer-section.contact p 
+{
+  margin: 0;
+}
+
+/* Fix Footer Font Size */
+
+
+
+/* Responsive tweaks */
+@media (max-width: 992px) 
+{
+  .navbar-center 
+  {
+    order: 3;
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  .navbar 
+  {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-bar 
+  {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 600px)
+{
+  .navbar-left .phone 
+  {
+    display: none;
+  }
+
+  .menu-items 
+  {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-content
+  {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-section 
+  {
+    margin-bottom: 20px;
+  }
+  
+
+
+}
+
+{%endblock%}
+
+
+{% block body %}
+  
+
+
+<div class="status-wrap">
+  <h2>Check Inquiry Status</h2>
+  <form method="post" class="status-form">
+    {% csrf_token %}
+    <div class="row">
+      <label for="User_Name">Name</label>
+      <input type="text" id="User_Name" name="User_Name" placeholder="Enter your name" required />
+    </div>
+    <div class="row">
+      <label for="User_Email">Email</label>
+      <input type="email" id="User_Email" name="User_Email" placeholder="Enter your email" required />
+    </div>
+    <button type="submit" class="btn-primary">Lookup Status</button>
+  </form>
+
+  {% if rows %}
+    <div class="table-wrap">
+      <table class="status-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Inquiry Details</th>
+            <th>Inquiry Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c, r in rows %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ c.Complain_Description }}</td>
+            <td>{{ c.Complain_Date }}</td>
+            <td>
+              <span class="status-pill {{ r.Complain_Status|default:'Pending'|lower|slugify }}">{{ r.Complain_Status|default:"Pending" }}</span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
